@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synesthesia Flow | Audio Visualizer</title>
+  <meta name="description" content="Transform sound into stunning color palettes in real-time using your microphone.">
+  <link rel="icon" type="image/png" href=".logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div id="gradient-bg"></div>
+  <header>
+    <div class="logo">
+      <div class="logo-icon"><img src=".logo.png" alt="Synesthesia Flow"></div>
+      <div class="logo-text">Synesthesia <span>Flow</span></div>
+    </div>
+    <div class="header-right">
+      <div class="header-status">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text" data-i18n="ready">Hazır</span>
+      </div>
+      <button id="theme-toggle" title="Temayı değiştir">☀️</button>
+      <button id="lang-toggle">EN</button>
+    </div>
+  </header>
+  <div class="main-container">
+    <div class="start-buttons">
+      <button id="start-btn">
+        <div class="btn-icon">🎧</div>
+        <div data-i18n="listen">Dinle</div>
+      </button>
+      <button id="tab-audio-btn">
+        🖥 Sekme / Sistem Sesi
+      </button>
+      <button id="switchSourceBtn"></button>
+    </div>
+    <div id="palette-section">
+      <div class="palette-section-header">
+        <div class="section-label" data-i18n="livePalette">Canlı Palet</div>
+        <button id="format-toggle" class="hex-format-btn">HEX</button>
+      </div>
+      <div class="palette-card">
+        <div class="frozen-badge" id="frozen-badge" data-i18n="frozen">⏸ Donduruldu</div>
+        <div class="visualizer-wrap">
+          <canvas id="visualizer"></canvas>
+        </div>
+        <div class="palette-bar" id="palette-bar">
+          <div class="color-swatch" id="swatch-0"></div>
+          <div class="color-swatch" id="swatch-1"></div>
+          <div class="color-swatch" id="swatch-2"></div>
+          <div class="color-swatch" id="swatch-3"></div>
+          <div class="color-swatch" id="swatch-4"></div>
+        </div>
+        <div class="hex-row" id="hex-row">
+          <div class="hex-code" id="hex-0">#000000</div>
+          <div class="hex-code" id="hex-1">#000000</div>
+          <div class="hex-code" id="hex-2">#000000</div>
+          <div class="hex-code" id="hex-3">#000000</div>
+          <div class="hex-code" id="hex-4">#000000</div>
+        </div>
+        <div class="volume-meter">
+          <div class="volume-meter-fill" id="volume-fill"></div>
+        </div>
+        <div class="freq-info">
+          <span>
+            <div class="freq-dot" style="background:#ef4444"></div><span data-i18n="freqBass">Bas (0-300Hz)</span>
+          </span>
+          <span>
+            <div class="freq-dot" style="background:#eab308"></div><span data-i18n="freqMid">Orta (300-2kHz)</span>
+          </span>
+          <span>
+            <div class="freq-dot" style="background:#8b5cf6"></div><span data-i18n="freqTreble">Tiz (2kHz+)</span>
+          </span>
+        </div>
+      </div>
+      <div class="action-row">
+        <button id="capture-btn" class="action-btn" data-i18n="capture">⬡ Yakala</button>
+        <button id="export-btn" class="action-btn export-btn" style="display:none" data-i18n="exportImage">⤓ Görsel İndir</button>
+        <button id="share-btn" class="action-btn share-btn" style="display:none" data-i18n="shareLink">🔗 Linki Kopyala</button>
+      </div>
+      <div id="dna-section">
+        <div class="section-label" data-i18n="songDna">🧬 Şarkı DNA'sı</div>
+        <div id="dna-wrapper">
+          <div id="dna-container">
+            <canvas id="dna-canvas"></canvas>
+          </div>
+          <div id="dna-watermark">Synesthesia Flow</div>
+        </div>
+        <div class="dna-actions">
+          <button id="dna-export-btn" data-i18n="exportDna">⤓ DNA İndir</button>
+          <button id="dna-clear-btn" data-i18n="clearDna">✕ Temizle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="history-section">
+    <div class="section-label" data-i18n="historyTitle">Geçmiş Paletler</div>
+    <div class="history-grid" id="history-grid"></div>
+  </div>
+  <div id="export-canvas-area"></div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
